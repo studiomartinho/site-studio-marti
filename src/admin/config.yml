@@ -3,8 +3,6 @@ backend:
   repo: studiomartinho/site-studio-marti
   branch: main
 
-site_url: /
-display_url: /
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
 
