@@ -4,12 +4,12 @@ categoria: Identidade visual
 ordem: 3
 capa: /assets/uploads/Free_Signboard_Mockup_1.png
 resumo: ''
-segmento: ''
-ano: ''
-destaque: ''
-destaque_cinza: ''
-desafio: ''
-solucao: ''
+segmento: Arquitetura
+ano: '2026'
+destaque: Arquitetura excepcional pode, e deve,
+destaque_cinza: ter alma.
+desafio: A Sommo precisava se destacar num mercado saturado e fugir do minimalismo frio comum na arquitetura. O objetivo era mostrar competência, criatividade e a relação próxima que o escritório tem com os clientes.
+solucao: 'Criamos uma identidade no conceito "chic but fun": profissional sem intimidar, elegante sem ser distante. Cor com intenção, forma com função e uma marca contemporânea, confiante e calorosa.'
 entregas: []
 galeria:
   - imagem: /assets/uploads/card.png
