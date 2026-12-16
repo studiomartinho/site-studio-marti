@@ -1,15 +1,21 @@
 ---
-title: "Lucas Fellipo"
-categoria: "Gestão de redes sociais"
+title: Lucas Fellipo
+categoria: Gestão de redes sociais
 ordem: 7
-capa: ""
-resumo: ""
-segmento: ""
-ano: ""
-destaque: ""
-destaque_cinza: ""
-desafio: ""
-solucao: ""
+capa: /assets/uploads/Post - quem é lucas fellipo.png
+resumo: ''
+segmento: ''
+ano: ''
+destaque: ''
+destaque_cinza: ''
+desafio: ''
+solucao: ''
 entregas: []
-galeria: []
+galeria:
+  - imagem: /assets/uploads/POST 1.png
+    formato: vertical
+    legenda: ''
+  - imagem: /assets/uploads/POST 5.png
+    formato: vertical
+    legenda: ''
 ---
