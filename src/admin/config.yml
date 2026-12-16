@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: SEU-USUARIO/site-studio-marti
+  repo: studiomartinho/site-studio-marti
   branch: main
 
 site_url: /
