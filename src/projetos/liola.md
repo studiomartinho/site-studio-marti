@@ -18,4 +18,7 @@ galeria:
   - imagem: /assets/uploads/Chaveiro lilás no jeans azul.png
     formato: quadrado
     legenda: ''
+  - imagem: /assets/uploads/Colagem de Adesivos na Mão.png
+    formato: vertical
+    legenda: ''
 ---
