@@ -1,15 +1,21 @@
 ---
-title: "Líola"
-categoria: "Identidade visual"
+title: Líola
+categoria: Identidade visual
 ordem: 4
-capa: ""
-resumo: ""
-segmento: ""
-ano: ""
-destaque: ""
-destaque_cinza: ""
-desafio: ""
-solucao: ""
+capa: /assets/uploads/Chaveiro lilás no jeans azul.png
+resumo: ''
+segmento: ''
+ano: ''
+destaque: ''
+destaque_cinza: ''
+desafio: ''
+solucao: ''
 entregas: []
-galeria: []
+galeria:
+  - imagem: /assets/uploads/Boné Roxo com Pins Coloridos.png
+    formato: quadrado
+    legenda: ''
+  - imagem: /assets/uploads/Chaveiro lilás no jeans azul.png
+    formato: quadrado
+    legenda: ''
 ---
