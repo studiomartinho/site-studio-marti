@@ -1,15 +1,24 @@
 ---
-title: "Redação + Humana"
-categoria: "Gestão de redes sociais"
+title: Redação + Humana
+categoria: Gestão de redes sociais
 ordem: 6
-capa: ""
-resumo: ""
-segmento: ""
-ano: ""
-destaque: ""
-destaque_cinza: ""
-desafio: ""
-solucao: ""
+capa: /assets/uploads/post matriculas.png
+resumo: ''
+segmento: ''
+ano: ''
+destaque: ''
+destaque_cinza: ''
+desafio: ''
+solucao: ''
 entregas: []
-galeria: []
+galeria:
+  - imagem: /assets/uploads/Prancheta 7.png
+    formato: quadrado
+    legenda: ''
+  - imagem: /assets/uploads/post.png
+    formato: vertical
+    legenda: ''
+  - imagem: /assets/uploads/Prancheta 7.png
+    formato: vertical
+    legenda: ''
 ---
