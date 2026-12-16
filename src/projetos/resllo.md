@@ -1,15 +1,24 @@
 ---
-title: "Resllo"
-categoria: "Identidade visual"
+title: Resllo
+categoria: Identidade visual
 ordem: 5
-capa: ""
-resumo: ""
-segmento: ""
-ano: ""
-destaque: ""
-destaque_cinza: ""
-desafio: ""
-solucao: ""
+capa: /assets/uploads/Tote Bag 02.png
+resumo: ''
+segmento: ''
+ano: ''
+destaque: ''
+destaque_cinza: ''
+desafio: ''
+solucao: ''
 entregas: []
-galeria: []
+galeria:
+  - imagem: /assets/uploads/AM-ARMS-WTCH-3.png
+    formato: vertical
+    legenda: ''
+  - imagem: /assets/uploads/3D App Icon Mockup [resllo].png
+    formato: vertical
+    legenda: ''
+  - imagem: /assets/uploads/Conference Screen Mockup2.png
+    formato: vertical
+    legenda: ''
 ---
