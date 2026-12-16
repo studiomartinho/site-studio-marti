@@ -1,0 +1,115 @@
+{
+  "seo": {
+    "titulo": "Studio Marti — Design é ponte",
+    "descricao": "Studio Marti: estúdio de design, estratégia de marca, branding, identidade visual e gestão de marca."
+  },
+  "estilo": {
+    "fonte": "Inter Tight",
+    "destaque": "#E6342F",
+    "escuro": "#051F28",
+    "fundo": "#F3F2EE"
+  },
+  "mostrar": {
+    "faixa": true,
+    "studio": true,
+    "servicos": true,
+    "metodo": true,
+    "projetos": true,
+    "depoimentos": false,
+    "duvidas": true
+  },
+  "menu": {
+    "botao": "Começar projeto"
+  },
+  "abertura": {
+    "etiqueta": "Estúdio de design e estratégia de marca",
+    "titulo": "Design, pra gente,",
+    "titulo_destaque": "é ponte.",
+    "texto": "Entre pessoas, ideias e propósitos. E isso vai muito além do visual: construímos marcas claras, estratégicas e memoráveis.",
+    "botao_principal": "Quero construir minha marca",
+    "botao_secundario": "Ver projetos",
+    "etiquetas_flutuantes": ["Estratégia", "Branding", "Identidade visual", "Gestão de marca"]
+  },
+  "faixa": ["Estratégia de marca", "Branding", "Identidade visual", "Gestão de marca", "Redes sociais"],
+  "studio": {
+    "etiqueta": "O studio",
+    "titulo": "Revelamos a essência das marcas para que elas sejam",
+    "titulo_cinza": "reconhecidas como referência no que fazem.",
+    "link": "Conheça o método",
+    "card_nascendo_etiqueta": "Para marcas que estão nascendo",
+    "card_nascendo_texto": "Estratégia e identidade desde o primeiro traço,",
+    "card_nascendo_texto_suave": "para chegar ao mercado com clareza e personalidade.",
+    "card_existem_etiqueta": "Para marcas que já existem",
+    "card_existem_texto": "Reposicionamento e rebranding",
+    "card_existem_texto_suave": "para a marca voltar a ser coerente com quem você é hoje.",
+    "personalidade_titulo": "Nossa personalidade",
+    "personalidade_subtitulo": "O jeito Marti de criar",
+    "personalidade": ["Minimalista", "Autoral", "Acolhedora", "Contemporânea", "Estratégica"],
+    "numeros": [
+      { "numero": "4", "titulo": "Frentes de atuação", "texto": "Estratégia, branding, identidade visual e gestão de marca." },
+      { "numero": "5", "titulo": "Fases no Método ESSEN", "texto": "Um processo colaborativo, da escuta ao lançamento." },
+      { "numero": "10", "titulo": "Projetos em destaque", "texto": "Identidades visuais e gestão de redes sociais." },
+      { "numero": "1:1", "titulo": "Atendimento próximo", "texto": "Escuta ativa do começo ao fim, e parceria depois da entrega." }
+    ]
+  },
+  "servicos": {
+    "etiqueta": "Serviços",
+    "titulo": "O que a gente faz",
+    "texto": "Não é só estética: é construção de posicionamento. Cada entrega nasce de uma razão estratégica.",
+    "itens": [
+      { "titulo": "Estratégia de marca", "texto": "Posicionamento, público, propósito e DNA. A base que orienta todas as decisões." },
+      { "titulo": "Branding", "texto": "Personalidade, tom de voz e narrativa para a marca falar do mesmo jeito em todo lugar." },
+      { "titulo": "Identidade visual", "texto": "Logo, cores, tipografia e pequenos gestos gráficos. Minimalista, mas expressiva." },
+      { "titulo": "Gestão de marca", "texto": "Acompanhamento e redes sociais para manter a marca viva, consistente e presente." }
+    ]
+  },
+  "metodo": {
+    "etiqueta": "Nosso método",
+    "palavra_fundo": "ESSEN.",
+    "titulo": "Método ESSEN: cinco verbos para revelar a essência da sua marca",
+    "fases": [
+      { "letra": "E", "nome": "Escutar", "texto": "Antes de qualquer estratégia, criação ou decisão, ouvimos o cliente, a marca, o contexto e o que está nas entrelinhas." },
+      { "letra": "S", "nome": "Sentir", "texto": "Mergulhamos fundo no universo da marca: no mercado, no público, nos concorrentes e nos detalhes." },
+      { "letra": "S", "nome": "Significar", "texto": "Damos sentido ao que foi ouvido e sentido: posicionamento, propósito, DNA, personalidade e tom de voz. A estratégia ganha palavras antes de ganhar forma." },
+      { "letra": "E", "nome": "Expressar", "texto": "Tudo o que foi construído ganha corpo. Na criação, cada escolha visual carrega uma razão estratégica." },
+      { "letra": "N", "nome": "Nascer", "texto": "A marca foi escutada, sentida, significada e expressa. Agora ela vai para o mundo." }
+    ]
+  },
+  "projetos": {
+    "etiqueta": "Projetos",
+    "titulo": "Marcas que ganharam forma"
+  },
+  "depoimentos": {
+    "etiqueta": "Depoimentos",
+    "titulo": "Quem atravessou a ponte",
+    "titulo_cinza": "com a gente",
+    "itens": [
+      { "texto": "Escreva aqui o depoimento do cliente.", "nome": "Nome do cliente", "cargo": "Cargo, empresa", "projeto": "Projeto", "foto": "" }
+    ]
+  },
+  "duvidas": {
+    "etiqueta": "Dúvidas",
+    "titulo": "Antes de começar",
+    "link": "Ainda tem dúvidas? Fale com a gente",
+    "itens": [
+      { "pergunta": "Vocês atendem marcas que já existem?", "resposta": "Sim. Trabalhamos tanto com negócios que estão nascendo quanto com marcas que precisam de rebranding ou reposicionamento." },
+      { "pergunta": "Como funciona o processo?", "resposta": "Seguimos o Método ESSEN: escutar, sentir, significar, expressar e nascer. O processo é colaborativo, com você participando das decisões em cada fase." },
+      { "pergunta": "Quanto tempo leva um projeto?", "resposta": "Em média, 30 dias, do primeiro encontro à entrega final. O cronograma exato é combinado no início de cada projeto." },
+      { "pergunta": "Quanto custa?", "resposta": "Cada projeto é único. O investimento é apresentado depois da nossa primeira conversa, de acordo com o que a sua marca precisa." },
+      { "pergunta": "Como recebo os arquivos finais?", "resposta": "Todos os materiais, incluindo brandbook e brandguide, são organizados e entregues em uma pasta no Drive. Fechamos com uma reunião de encerramento, e você segue com um parceiro para tirar dúvidas sobre design e negócios." }
+    ]
+  },
+  "contato": {
+    "etiqueta": "Contato",
+    "titulo": "Vamos dar forma à sua marca?",
+    "texto": "Conte um pouco sobre o seu negócio. A gente responde pessoalmente para marcar a primeira escuta.",
+    "botao": "Enviar mensagem",
+    "obrigado_titulo": "Mensagem recebida",
+    "obrigado_texto": "Obrigada por contar sobre a sua marca. A gente responde pessoalmente em breve para marcar a primeira escuta."
+  },
+  "rodape": {
+    "instagram": "std.marti",
+    "email": "studiomartinho@gmail.com",
+    "copyright": "© 2026 Studio Marti"
+  }
+}

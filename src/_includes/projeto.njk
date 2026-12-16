@@ -1,0 +1,66 @@
+---
+layout: base.njk
+---
+{%- set todos = collections.projetos -%}
+{%- set idx = 0 -%}{%- for p in todos %}{% if p.url == page.url %}{% set idx = loop.index0 %}{% endif %}{% endfor -%}
+{%- set prox = todos[(idx + 1) % todos.length] -%}
+<header class="hero">
+  <div class="hero-luz1" aria-hidden="true" style="opacity:.2"></div>
+  <nav class="nav">
+    <a href="/" aria-label="Studio Marti, início"><img src="/assets/logo-std-marti.png" alt="std/marti." style="height:28px;width:auto"></a>
+    <a href="/#projetos" class="mono" style="text-decoration:none;color:#fff;font-size:12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 20px">← Voltar aos projetos</a>
+  </nav>
+  <div style="position:relative;padding:clamp(56px,8vw,110px) 0 clamp(40px,5vw,64px)">
+    <p class="etiqueta" style="color:rgba(255,255,255,.8)">{{ categoria }}</p>
+    <h1 style="margin:0;font-weight:600;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.05em">{{ title }}<span style="color:var(--destaque)">.</span></h1>
+    {% if resumo %}<p class="hero-texto" style="margin-left:0;max-width:640px;font-size:19px">{{ resumo }}</p>{% endif %}
+  </div>
+  <div class="meta">
+    <div><p class="mono">Cliente</p><p>{{ cliente or title }}</p></div>
+    {% if segmento %}<div><p class="mono">Segmento</p><p>{{ segmento }}</p></div>{% endif %}
+    <div><p class="mono">Serviço</p><p>{{ categoria }}</p></div>
+    {% if ano %}<div><p class="mono">Ano</p><p>{{ ano }}</p></div>{% endif %}
+  </div>
+</header>
+
+{% if capa %}<img class="capa" src="{{ capa }}" alt="{{ title }}">{% endif %}
+
+{% if destaque or desafio or solucao or entregas.length %}
+<section class="secao" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(56px,7vw,96px)">
+  <div class="container">
+    <p class="etiqueta">Sobre o projeto</p>
+    {% if destaque %}<h2 style="margin:0 0 56px;max-width:900px;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.06;letter-spacing:-.035em">{{ destaque }} {% if destaque_cinza %}<span class="cinza">{{ destaque_cinza }}</span>{% endif %}</h2>{% endif %}
+    <div class="cards3">
+      {% if desafio %}<div style="background:#fff;min-height:0;gap:16px;justify-content:flex-start"><p class="mono" style="margin:0;font-size:12px;color:#3f6f86">O desafio</p><p style="margin:0;font-size:17px;line-height:1.6">{{ desafio }}</p></div>{% endif %}
+      {% if solucao %}<div style="background:#fff;min-height:0;gap:16px;justify-content:flex-start"><p class="mono" style="margin:0;font-size:12px;color:#3f6f86">A solução</p><p style="margin:0;font-size:17px;line-height:1.6">{{ solucao }}</p></div>{% endif %}
+      {% if entregas.length %}<div style="background:var(--escuro);color:#fff;min-height:0;gap:20px;justify-content:flex-start"><p class="mono" style="margin:0;font-size:12px;color:#8fb6c8">Entregas</p><div class="chips">{% for x in entregas %}<span style="background:rgba(255,255,255,.1);color:#fff">{{ x }}</span>{% endfor %}</div></div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if galeria.length %}
+<section class="secao" style="padding-top:{% if destaque or desafio or solucao or entregas.length %}0{% else %}clamp(72px,9vw,120px){% endif %}">
+  <div class="container">
+    <p class="etiqueta">Galeria</p>
+    <div class="galeria">
+      {% for g in galeria %}{% if g.imagem %}<figure class="g-{{ g.formato or 'quadrado' }}" style="margin:0"><img src="{{ g.imagem }}" alt="{{ g.legenda or title }}" loading="lazy"></figure>{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% else %}<div style="height:12px"></div>{% endif %}
+
+<section class="fim">
+  {% if prox and prox.url != page.url %}
+  <a href="{{ prox.url }}" style="flex:2 1 480px;background:#fff;color:var(--escuro)">
+    <p class="mono cinza" style="margin:0;font-size:12px">Próximo projeto · {{ prox.data.categoria }}</p>
+    <p style="margin:0;font-weight:600;font-size:clamp(40px,6vw,80px);line-height:.95;letter-spacing:-.05em">{{ prox.data.title }} <span style="color:var(--destaque)">→</span></p>
+  </a>
+  {% endif %}
+  <a href="/#contato" style="flex:1 1 320px;background:var(--destaque);color:#fff">
+    <p class="mono" style="margin:0;font-size:12px">Sua marca é a próxima?</p>
+    <p style="margin:0;font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.04em">Vamos conversar ↗</p>
+  </a>
+</section>
+
+{% include "rodape.njk" %}

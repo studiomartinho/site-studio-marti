@@ -1,0 +1,15 @@
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-links">
+      <div>
+        <a href="/#servicos">Serviços</a><a href="/#metodo">Método</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato</a>
+      </div>
+      <div>
+        {% if site.rodape.instagram %}<a href="https://instagram.com/{{ site.rodape.instagram }}" target="_blank" rel="noopener">Instagram @{{ site.rodape.instagram }} ↗</a>{% endif %}
+        {% if site.rodape.email %}<a href="mailto:{{ site.rodape.email }}">{{ site.rodape.email }} ↗</a>{% endif %}
+      </div>
+    </div>
+    <img class="logo-grande" src="/assets/logo-std-marti.png" alt="std/marti.">
+    <p class="mono" style="margin:32px 0 0;font-size:12px">{{ site.rodape.copyright }}</p>
+  </div>
+</footer>

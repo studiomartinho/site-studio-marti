@@ -1,0 +1,203 @@
+backend:
+  name: github
+  repo: SEU-USUARIO/site-studio-marti
+  branch: main
+
+site_url: /
+display_url: /
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: site
+    label: Conteúdo do site
+    files:
+      - name: geral
+        label: Página inicial (textos, cores e seções)
+        file: src/_data/site.json
+        format: json
+        fields:
+          - label: Estilo
+            name: estilo
+            widget: object
+            fields:
+              - { label: Fonte, name: fonte, widget: select, options: ["Inter Tight", "Manrope", "Space Grotesk", "Plus Jakarta Sans", "Outfit", "Sora"] }
+              - { label: Cor de destaque, name: destaque, widget: color }
+              - { label: Cor escura, name: escuro, widget: color }
+              - { label: Cor de fundo, name: fundo, widget: color }
+          - label: Mostrar seções
+            name: mostrar
+            widget: object
+            fields:
+              - { label: Faixa de serviços, name: faixa, widget: boolean }
+              - { label: O studio, name: studio, widget: boolean }
+              - { label: Serviços, name: servicos, widget: boolean }
+              - { label: Método, name: metodo, widget: boolean }
+              - { label: Projetos, name: projetos, widget: boolean }
+              - { label: Depoimentos, name: depoimentos, widget: boolean }
+              - { label: Dúvidas, name: duvidas, widget: boolean }
+          - label: Google (título e descrição)
+            name: seo
+            widget: object
+            fields:
+              - { label: Título da aba, name: titulo, widget: string }
+              - { label: Descrição, name: descricao, widget: text }
+          - label: Menu
+            name: menu
+            widget: object
+            fields:
+              - { label: Botão do menu, name: botao, widget: string }
+          - label: Abertura
+            name: abertura
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Título em destaque (cor), name: titulo_destaque, widget: string }
+              - { label: Texto, name: texto, widget: text }
+              - { label: Botão principal, name: botao_principal, widget: string }
+              - { label: Botão secundário, name: botao_secundario, widget: string }
+              - { label: Etiquetas flutuantes (até 4), name: etiquetas_flutuantes, widget: list, field: { label: Etiqueta, name: item, widget: string } }
+          - { label: Faixa de serviços, name: faixa, widget: list, field: { label: Palavra, name: item, widget: string } }
+          - label: O studio
+            name: studio
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: text }
+              - { label: Título (parte cinza), name: titulo_cinza, widget: text }
+              - { label: Texto do link, name: link, widget: string }
+              - { label: Cartão 1 · etiqueta, name: card_nascendo_etiqueta, widget: string }
+              - { label: Cartão 1 · texto, name: card_nascendo_texto, widget: text }
+              - { label: Cartão 1 · texto suave, name: card_nascendo_texto_suave, widget: text }
+              - { label: Cartão 2 · etiqueta, name: card_existem_etiqueta, widget: string }
+              - { label: Cartão 2 · texto, name: card_existem_texto, widget: text }
+              - { label: Cartão 2 · texto suave, name: card_existem_texto_suave, widget: text }
+              - { label: Personalidade · título, name: personalidade_titulo, widget: string }
+              - { label: Personalidade · subtítulo, name: personalidade_subtitulo, widget: string }
+              - { label: Personalidade · palavras, name: personalidade, widget: list, field: { label: Palavra, name: item, widget: string } }
+              - label: Números
+                name: numeros
+                widget: list
+                summary: "{{fields.numero}} · {{fields.titulo}}"
+                fields:
+                  - { label: Número, name: numero, widget: string }
+                  - { label: Título, name: titulo, widget: string }
+                  - { label: Texto, name: texto, widget: text }
+          - label: Serviços
+            name: servicos
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: text }
+              - label: Serviços
+                name: itens
+                widget: list
+                summary: "{{fields.titulo}}"
+                fields:
+                  - { label: Título, name: titulo, widget: string }
+                  - { label: Texto, name: texto, widget: text }
+          - label: Método
+            name: metodo
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Palavra grande no fundo, name: palavra_fundo, widget: string }
+              - { label: Título, name: titulo, widget: text }
+              - label: Fases
+                name: fases
+                widget: list
+                summary: "{{fields.letra}} · {{fields.nome}}"
+                fields:
+                  - { label: Letra, name: letra, widget: string }
+                  - { label: Nome, name: nome, widget: string }
+                  - { label: Texto, name: texto, widget: text }
+          - label: Projetos (títulos da seção)
+            name: projetos
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: string }
+          - label: Depoimentos
+            name: depoimentos
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Título (parte cinza), name: titulo_cinza, widget: string }
+              - label: Depoimentos
+                name: itens
+                widget: list
+                summary: "{{fields.nome}}"
+                fields:
+                  - { label: Depoimento, name: texto, widget: text }
+                  - { label: Nome, name: nome, widget: string }
+                  - { label: Cargo e empresa, name: cargo, widget: string, required: false }
+                  - { label: Projeto, name: projeto, widget: string, required: false }
+                  - { label: Foto, name: foto, widget: image, required: false }
+          - label: Dúvidas
+            name: duvidas
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto do link, name: link, widget: string }
+              - label: Perguntas
+                name: itens
+                widget: list
+                summary: "{{fields.pergunta}}"
+                fields:
+                  - { label: Pergunta, name: pergunta, widget: string }
+                  - { label: Resposta, name: resposta, widget: text }
+          - label: Contato
+            name: contato
+            widget: object
+            fields:
+              - { label: Etiqueta, name: etiqueta, widget: string }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: text }
+              - { label: Botão do formulário, name: botao, widget: string }
+              - { label: Página de obrigado · título, name: obrigado_titulo, widget: string }
+              - { label: Página de obrigado · texto, name: obrigado_texto, widget: text }
+          - label: Rodapé
+            name: rodape
+            widget: object
+            fields:
+              - { label: Instagram (sem @), name: instagram, widget: string }
+              - { label: E-mail, name: email, widget: string }
+              - { label: Texto final, name: copyright, widget: string }
+
+  - name: projetos
+    label: Projetos
+    label_singular: Projeto
+    folder: src/projetos
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{ordem}} · {{title}} ({{categoria}})"
+    sortable_fields: [ordem, title]
+    fields:
+      - { label: Nome do projeto, name: title, widget: string }
+      - { label: Tipo, name: categoria, widget: select, options: ["Identidade visual", "Gestão de redes sociais"] }
+      - { label: Ordem no site (1 aparece primeiro), name: ordem, widget: number, value_type: int }
+      - { label: Imagem de capa, name: capa, widget: image, required: false }
+      - { label: Resumo em uma frase, name: resumo, widget: text, required: false }
+      - { label: Segmento, name: segmento, widget: string, required: false }
+      - { label: Ano, name: ano, widget: string, required: false }
+      - { label: Frase de destaque, name: destaque, widget: text, required: false }
+      - { label: Frase de destaque (parte cinza), name: destaque_cinza, widget: text, required: false }
+      - { label: O desafio, name: desafio, widget: text, required: false }
+      - { label: A solução, name: solucao, widget: text, required: false }
+      - { label: Entregas, name: entregas, widget: list, required: false, field: { label: Entrega, name: item, widget: string } }
+      - label: Galeria
+        name: galeria
+        widget: list
+        required: false
+        summary: "{{fields.formato}}"
+        fields:
+          - { label: Imagem, name: imagem, widget: image }
+          - { label: Formato, name: formato, widget: select, default: quadrado, options: [{ label: "Largo (ocupa a linha toda)", value: largo }, { label: "Quadrado", value: quadrado }, { label: "Vertical (4:5, bom para posts)", value: vertical }, { label: "Original (sem cortar)", value: original }] }
+          - { label: Descrição da imagem, name: legenda, widget: string, required: false }

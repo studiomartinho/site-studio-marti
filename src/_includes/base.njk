@@ -1,0 +1,21 @@
+{%- set e = site.estilo -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo or site.seo.titulo }}</title>
+<meta name="description" content="{{ descricao or site.seo.descricao }}">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={{ e.fonte | replace(' ', '+') }}:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--fonte:'{{ e.fonte }}';--destaque:{{ e.destaque }};--escuro:{{ e.escuro }};--fundo:{{ e.fundo }}}</style>
+<link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+<div class="pagina">
+{{ content | safe }}
+</div>
+</body>
+</html>

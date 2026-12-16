@@ -1,0 +1,185 @@
+---
+layout: base.njk
+permalink: /index.html
+---
+{%- set a = site.abertura -%}
+{%- set ident = collections.projetos | porCategoria("Identidade visual") -%}
+{%- set redes = collections.projetos | porCategoria("Gestão de redes sociais") -%}
+<header id="topo" class="hero">
+  <div class="hero-luz1" aria-hidden="true"></div><div class="hero-luz2" aria-hidden="true"></div>
+  <nav class="nav">
+    <a href="/" aria-label="Studio Marti, início"><img src="/assets/logo-std-marti.png" alt="std/marti." style="height:28px;width:auto"></a>
+    <div class="nav-links">
+      {% if site.mostrar.servicos %}<a href="#servicos">Serviços</a>{% endif %}
+      {% if site.mostrar.metodo %}<a href="#metodo">Método</a>{% endif %}
+      {% if site.mostrar.projetos %}<a href="#projetos">Projetos</a>{% endif %}
+      {% if site.mostrar.duvidas %}<a href="#duvidas">Dúvidas</a>{% endif %}
+    </div>
+    <a class="pill pill-branco" href="#contato">{{ site.menu.botao }} <span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="hero-centro">
+    {% for t in a.etiquetas_flutuantes %}{% if loop.index <= 4 %}<span class="flutua f{{ loop.index }}"><i></i>{{ t }}</span>{% endif %}{% endfor %}
+    <p class="etiqueta centro" style="color:rgba(255,255,255,.8);margin-bottom:32px">{{ a.etiqueta }}</p>
+    <h1>{{ a.titulo }} <span>{{ a.titulo_destaque }}</span></h1>
+    <p class="hero-texto">{{ a.texto }}</p>
+    <div class="hero-botoes">
+      <a class="pill pill-destaque" href="#contato">{{ a.botao_principal }} <span aria-hidden="true">↗</span></a>
+      {% if site.mostrar.projetos %}<a class="pill pill-vidro" href="#projetos">{{ a.botao_secundario }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-fases">{% for f in site.metodo.fases %}<span>+ {{ f.nome }}</span>{% endfor %}</div>
+</header>
+
+{% if site.mostrar.faixa %}
+<div class="faixa"><div class="faixa-trilho">
+  {% for t in site.faixa %}<span>{{ t }}</span><span aria-hidden="true">✳</span>{% endfor %}
+  {% for t in site.faixa %}<span aria-hidden="true">{{ t }}</span><span aria-hidden="true">✳</span>{% endfor %}
+</div></div>
+{% endif %}
+
+{% if site.mostrar.studio %}{% set s = site.studio %}
+<section class="secao" style="padding-bottom:clamp(56px,7vw,96px)">
+  <div class="container">
+    <p class="etiqueta">{{ s.etiqueta }}</p>
+    <div class="topo-secao" style="margin-bottom:56px;gap:32px">
+      <h2 class="studio-h2">{{ s.titulo }} <span class="cinza">{{ s.titulo_cinza }}</span></h2>
+      {% if site.mostrar.metodo %}<a class="link-traco" href="#metodo">→ {{ s.link }}</a>{% endif %}
+    </div>
+    <div class="cards3">
+      <div style="background:var(--escuro);color:#fff">
+        <p class="mono" style="margin:0;font-size:12px;color:#8fb6c8">{{ s.card_nascendo_etiqueta }}</p>
+        <p class="card-grande">{{ s.card_nascendo_texto }} <span style="color:rgba(255,255,255,.55)">{{ s.card_nascendo_texto_suave }}</span></p>
+      </div>
+      <div style="background:var(--destaque);color:#fff">
+        <p class="mono" style="margin:0;font-size:12px;color:rgba(255,255,255,.85)">{{ s.card_existem_etiqueta }}</p>
+        <p class="card-grande">{{ s.card_existem_texto }} <span style="color:rgba(255,255,255,.78)">{{ s.card_existem_texto_suave }}</span></p>
+      </div>
+      <div style="background:#fff;gap:32px">
+        <div><p style="margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em">{{ s.personalidade_titulo }}</p><p style="margin:0;font-size:14px" class="cinza">{{ s.personalidade_subtitulo }}</p></div>
+        <div class="chips">{% for p in s.personalidade %}<span>{{ p }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    {% if s.numeros and s.numeros.length %}
+    <div class="numeros">{% for n in s.numeros %}<div><b>{{ n.numero }}</b><strong>{{ n.titulo }}</strong><p>{{ n.texto }}</p></div>{% endfor %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.mostrar.servicos %}{% set sv = site.servicos %}
+<section id="servicos" class="bloco bloco-escuro" {% if not site.mostrar.studio %}style="margin-top:12px"{% endif %}>
+  <div class="container">
+    <div class="topo-secao">
+      <div><p class="etiqueta" style="color:#8fb6c8">{{ sv.etiqueta }}</p><h2 class="h2">{{ sv.titulo }}</h2></div>
+      <p style="margin:0;max-width:400px;font-size:16px;line-height:1.55" class="suave">{{ sv.texto }}</p>
+    </div>
+    <div class="linha">
+      {% for i in sv.itens %}<div class="servico"><span class="num">{{ "0" + loop.index if loop.index < 10 else loop.index }}</span><div><h3>{{ i.titulo }}</h3><p>{{ i.texto }}</p></div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if site.mostrar.metodo %}{% set m = site.metodo %}
+<section id="metodo" class="secao metodo">
+  <p class="palavra-fundo" aria-hidden="true">{{ m.palavra_fundo }}</p>
+  <div class="container" style="position:relative">
+    <div style="text-align:center;margin-bottom:64px">
+      <p class="etiqueta centro">{{ m.etiqueta }}</p>
+      <h2 class="h2" style="max-width:820px;margin:0 auto;line-height:1.02">{{ m.titulo }}</h2>
+    </div>
+    <div class="linha">
+      {% for f in m.fases %}<div class="fase"><div class="fase-topo"><span class="letra">{{ f.letra }}</span><span class="mono" style="font-size:12px;opacity:.6">{{ "0" + loop.index if loop.index < 10 else loop.index }}</span></div><div><h3>{{ f.nome }}</h3><p>{{ f.texto }}</p></div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if site.mostrar.projetos %}
+<section id="projetos" class="bloco bloco-branco">
+  <div class="container">
+    <div class="topo-secao">
+      <div><p class="etiqueta">{{ site.projetos.etiqueta }}</p><h2 class="h2">{{ site.projetos.titulo }}</h2></div>
+      <div class="linha" style="gap:8px">
+        {% if ident.length %}<a class="pill pill-escuro" style="padding:12px 20px;font-size:14px;font-weight:500" href="#identidade">Identidade visual</a>{% endif %}
+        {% if redes.length %}<a class="pill" style="padding:12px 20px;font-size:14px;font-weight:500;background:var(--fundo);color:var(--escuro)" href="#redes">Gestão de redes sociais</a>{% endif %}
+      </div>
+    </div>
+    {% if ident.length %}
+    <div id="identidade" class="proj-grade">
+      {% for p in ident %}
+      <a class="proj{% if loop.index0 % 5 == 0 %} largo{% elif loop.index0 % 5 == 1 %} alto{% endif %}" href="{{ p.url }}" target="_blank" rel="noopener">
+        {% if p.data.capa %}<img class="foto" src="{{ p.data.capa }}" alt="{{ p.data.title }}" loading="lazy">{% else %}<div class="foto"></div>{% endif %}
+        <span class="tag">{{ p.data.categoria }}</span>
+        <span class="nome">{{ p.data.title }} ↗</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if redes.length %}
+    <div id="redes" class="subtitulo"><h3>Gestão de redes sociais</h3><p class="mono cinza" style="margin:0;font-size:12px">{{ redes.length }} projetos</p></div>
+    <div class="feed">
+      {% for p in redes %}
+      <a href="{{ p.url }}" target="_blank" rel="noopener">{% if p.data.capa %}<img class="foto" src="{{ p.data.capa }}" alt="{{ p.data.title }}" loading="lazy">{% else %}<div class="foto"></div>{% endif %}<p>{{ p.data.title }}</p></a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.mostrar.depoimentos and site.depoimentos.itens.length %}{% set d = site.depoimentos %}
+<section class="secao" style="padding-bottom:clamp(48px,6vw,80px)">
+  <div class="container">
+    <p class="etiqueta">{{ d.etiqueta }}</p>
+    <h2 class="h2" style="margin-bottom:48px">{{ d.titulo }} <span class="cinza">{{ d.titulo_cinza }}</span></h2>
+    <div class="linha">
+      {% for i in d.itens %}
+      <figure class="depo">
+        <div class="depo-topo"><p class="aspas" aria-hidden="true">“</p>{% if i.projeto %}<span class="depo-tag">{{ i.projeto }}</span>{% endif %}</div>
+        <blockquote>{{ i.texto }}</blockquote>
+        <figcaption>{% if i.foto %}<img src="{{ i.foto }}" alt="">{% else %}<span class="avatar"></span>{% endif %}<div><p style="font-weight:600">{{ i.nome }}</p><p>{{ i.cargo }}</p></div></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if site.mostrar.duvidas %}{% set q = site.duvidas %}
+<section id="duvidas" class="secao" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="container">
+    <div class="topo-secao" style="margin-bottom:40px">
+      <div><p class="etiqueta">{{ q.etiqueta }}</p><h2 class="h2">{{ q.titulo }}</h2></div>
+      <a class="link-traco" href="#contato">→ {{ q.link }}</a>
+    </div>
+    <div class="linha" style="gap:12px">
+      {% for i in q.itens %}<div class="duvida"><span class="n">{{ "0" + loop.index if loop.index < 10 else loop.index }}</span><div style="min-width:0"><h3>{{ i.pergunta }}</h3><p>{{ i.resposta }}</p></div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set c = site.contato %}
+<section id="contato" class="bloco contato" style="margin-top:12px">
+  <div class="container linha" style="gap:48px">
+    <div style="flex:1 1 380px">
+      <p class="etiqueta">{{ c.etiqueta }}</p>
+      <h2>{{ c.titulo }}</h2>
+      <p style="margin:0;max-width:420px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.9)">{{ c.texto }}</p>
+    </div>
+    <form class="form" name="contato" method="POST" action="/obrigado/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contato">
+      <p class="escondido"><label>Não preencha: <input name="bot-field"></label></p>
+      <label>Nome<input type="text" name="nome" placeholder="Como podemos te chamar?" required></label>
+      <div class="linha">
+        <label style="flex:1 1 200px">E-mail<input type="email" name="email" placeholder="voce@suamarca.com" required></label>
+        <label style="flex:1 1 200px">WhatsApp<input type="tel" name="whatsapp" placeholder="(00) 00000-0000"></label>
+      </div>
+      <label>Mensagem<textarea name="mensagem" rows="4" placeholder="Conte sobre a sua marca e o que você precisa"></textarea></label>
+      <button type="submit" class="pill pill-escuro">{{ c.botao }} ↗</button>
+    </form>
+  </div>
+</section>
+
+{% include "rodape.njk" %}
