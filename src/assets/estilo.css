@@ -46,7 +46,7 @@ img{display:block;max-width:100%}
 .flutua:nth-of-type(2) i{background:#8fb6c8}.flutua:nth-of-type(3) i{background:#fff}
 .f1{left:6%;top:22%}.f2{right:7%;top:16%}.f3{left:3%;bottom:26%}.f4{right:4%;bottom:32%}
 .hero-fases{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.14);padding:22px 0 26px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-@media (max-width:860px){.flutua{display:none}}
+@media (max-width:860px){.flutua{position:static;margin:0 3px 10px}.hero-centro .etiqueta{margin-top:22px}}
 
 /* faixa */
 .faixa{overflow:hidden;background:var(--destaque);color:#fff;border-radius:20px;margin-top:12px;padding:22px 0}
@@ -159,3 +159,19 @@ img{display:block;max-width:100%}
 .fim a{text-decoration:none;border-radius:28px;padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:280px}
 .proj.alto .foto{aspect-ratio:4/5}
 @media (max-width:760px){.proj,.proj.largo{grid-column:span 6}.proj .foto,.proj.largo .foto,.proj.alto .foto{aspect-ratio:4/3}}
+/* celular */
+@media (max-width:640px){
+.nav{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:18px}
+.nav>a:first-child{grid-row:1;grid-column:1}
+.nav .pill,.nav>a:last-child{grid-row:1;grid-column:2}
+.nav-links{grid-row:2;grid-column:1/-1;flex-wrap:nowrap;justify-content:space-between;gap:14px;font-size:11px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.hero-centro{padding:48px 0 48px}
+.hero-texto{font-size:16px}
+.hero-botoes .pill{flex:1 1 100%;justify-content:center}
+.feed a{flex:1 1 140px}
+.feed p{font-size:15px}
+.cards3>div{min-height:260px}
+.fim a{min-height:200px}
+.nav>a.mono{font-size:10px;padding:10px 14px}
+.hero-centro .etiqueta{justify-content:center;text-align:center}
+}
